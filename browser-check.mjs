@@ -39,6 +39,7 @@ try {
     await page.screenshot({
       path: "evidence/" + size + ".png",
       fullPage: true,
+      animations: "disabled",
     });
     await page.close();
     console.log(size + " verified");
@@ -46,3 +47,4 @@ try {
 } finally {
   await browser.close();
 }
+

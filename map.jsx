@@ -1,186 +1,83 @@
 import React from "react";
-const seats = Array.from({ length: 6 }, (_, r) =>
-  Array.from({ length: 11 }, (_, c) => ({
-    x: 221 + c * 14.5,
-    y: 125 + r * 18,
+
+const seatRows = Array.from({ length: 5 }, (_, row) =>
+  Array.from({ length: 11 }, (_, col) => ({
+    x: 212 + col * 19 + (col > 4 ? 25 : 0),
+    y: 145 + row * 22 + Math.abs(col - 5) * 1.6,
   })),
 ).flat();
-function Tree({ x, y }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r="13" fill="#c6d3ac" stroke="#71896f" />
-      <path d="M-8 7 6-7M0 0l0-7m0 7 7 0" fill="none" stroke="#8da28a" />
-    </g>
-  );
-}
+
+const variants = {
+  foyer: {
+    path: "M320 358 V289 H250 V255",
+    door: [250, 255],
+    seats: [{ id: "F1", x: 209, y: 242 }, { id: "F2", x: 233, y: 242 }],
+    label: "Foyer passage level route, 35 metres, from south doors to front stalls. F1 guest space beside companion seat F2.",
+  },
+  east: {
+    path: "M320 358 V306 H508 V216 H453",
+    door: [453, 216],
+    seats: [{ id: "E1", x: 416, y: 179 }, { id: "E2", x: 440, y: 179 }, { id: "E3", x: 464, y: 179 }],
+    label: "East arcade level route, 95 metres, around the right side to east stalls. E1 guest space beside companion seats E2 and E3.",
+  },
+};
+
 export default function VenueMap({ id }) {
-  const east = id === "east";
-  const path = east
-    ? "M320 358 V299 H486 V183 H394"
-    : "M320 358 V291 H263 V240";
+  const { path, door, seats, label } = variants[id];
   return (
-    <svg
-      className="map"
-      viewBox="0 0 640 410"
-      role="img"
-      aria-label={
-        east
-          ? "East arcade level route, 95 metres, around the right side to east stalls"
-          : "Foyer passage level route, 35 metres, from south doors to front stalls"
-      }
-    >
+    <svg className="map" viewBox="58 22 524 366" role="img" aria-label={label}>
       <defs>
         <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
-          <path d="M18 0H0V18" fill="none" stroke="#d3d5bf" strokeWidth=".6" />
+          <path d="M18 0H0V18" className="map-grid" />
         </pattern>
-        <pattern id="pave" width="10" height="8" patternUnits="userSpaceOnUse">
-          <path
-            d="M0 7h10M4 0v7"
-            stroke="#c6c6b1"
-            fill="none"
-            strokeWidth=".5"
-          />
-        </pattern>
-        <pattern id="steps" width="9" height="7" patternUnits="userSpaceOnUse">
-          <path d="M0 0h9" stroke="#989d82" strokeWidth="2" />
+        <pattern id="steps" width="8" height="6" patternUnits="userSpaceOnUse">
+          <path d="M0 1h8" className="map-dim-line" />
         </pattern>
       </defs>
-      <rect width="640" height="410" fill="#e9ebd9" />
-      <rect width="640" height="410" fill="url(#grid)" />
-      <g fill="#cfd6bb" stroke="#afb99c">
-        <path d="M0 46h72v141H0zM0 198h73v117H0zM558 75h82v212h-82z" />
-        <path d="M78 20h477v17H78z" />
+      <rect x="58" y="22" width="524" height="366" className="map-ground" />
+      <rect x="58" y="22" width="524" height="366" fill="url(#grid)" />
+      <g className="map-dim-line">
+        <path d="M65 338H575M65 344H575M95 351v35M545 351v35M86 46h14m-7-7v14m451 7h14m-7-7v14M86 302h14m-7-7v14m455-7h14m-7-7v14" />
+        <path d="M110 76V51h80V36h245v15h97v25M108 310H90V83h30m402 0h27v227h-28" />
       </g>
-      <path d="M0 344h640v66H0z" fill="#dedec7" />
-      <path d="M0 344h640v66H0z" fill="url(#pave)" />
-      {[
-        [51, 50],
-        [49, 290],
-        [586, 48],
-        [585, 299],
-        [99, 368],
-        [511, 368],
-        [545, 368],
-      ].map(([x, y]) => (
-        <Tree key={x + "," + y} x={x} y={y} />
-      ))}
-      <path
-        d="M104 79h84v-26h235v26h107v221h-35v32H147v-32h-43z"
-        fill="#cbd0af"
-        transform="translate(4 5)"
-      />
-      <path
-        d="M104 79h84v-26h235v26h107v221h-35v32H147v-32h-43z"
-        fill="#fcfae9"
-        stroke="#566a54"
-        strokeWidth="3"
-      />
-      <path d="M190 55h230v36H190z" fill="#c4c9a9" stroke="#6b785e" />
-      <path
-        d="M197 99h216v137l-30 20H218l-21-19z"
-        fill="#e6e5cb"
-        stroke="#9fa98b"
-        strokeWidth="1.5"
-      />
-      {seats.map(({ x, y }) => (
-        <path
-          key={x + "," + y}
-          d={`M${x - 4} ${y - 3}h8v5q-4 3-8 0z`}
-          fill="#bcc4a8"
-          stroke="#869778"
-          strokeWidth=".7"
-        />
-      ))}
-      <path d="M105 155h72v84h-72z" fill="url(#steps)" stroke="#87977a" />
-      <path
-        d="M425 80v65h43v-65M425 223v38h43v-38M175 260h-28v38m-40-178h59"
-        fill="none"
-        stroke="#809172"
-        strokeWidth="2"
-      />
-      <rect
-        x="113"
-        y="94"
-        width="46"
-        height="43"
-        fill="#efcfb9"
-        stroke="#a2674a"
-      />
-      <path d="m122 102 26 25m0-25-26 25" stroke="#b8694d" strokeWidth="2" />
-      <path
-        d="M320 358 V291 H263 V240 M320 299 H486 V183 H394"
-        fill="none"
-        stroke="#a4ac90"
-        strokeDasharray="3 5"
-        strokeWidth="3"
-      />
-      <path
-        d={path}
-        fill="none"
-        stroke="#fbf8e9"
-        strokeWidth="12"
-        strokeLinejoin="round"
-      />
-      <path
-        d={path}
-        fill="none"
-        stroke="#117353"
-        strokeWidth="6"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="320"
-        cy="358"
-        r="8"
-        fill="#fffdf3"
-        stroke="#117353"
-        strokeWidth="4"
-      />
-      <g transform={east ? "translate(394 183)" : "translate(263 240)"}>
-        <circle r="13" fill="#104b3d" />
-        <text
-          y="5"
-          textAnchor="middle"
-          fill="#fff"
-          fontSize="14"
-          fontWeight="bold"
-        >
-          {east ? "E" : "F"}
-        </text>
+      <path className="map-building" d="M119 77h72V49h244v28h91V311h-33v21H148v-21h-29Z" />
+      <path className="map-stage" d="M193 53h239v44q-120 26-239 0Z" />
+      <path className="map-dim-line" d="M201 91q110 23 223 0m-231 28q119 22 238 0M322 133v103" />
+      <path className="map-room" d="M184 128h256v106l-34 34H215l-31-31Z" />
+      <g className="map-seat">
+        {seatRows.map(({ x, y }) => (
+          <path key={x + "," + y} d={`M${x - 5} ${y - 4}h10v7q-5 4-10 0Z`} />
+        ))}
       </g>
-      <g
-        fill="#415545"
-        textAnchor="middle"
-        fontFamily="Arial,sans-serif"
-        fontSize="11"
-        fontWeight="bold"
-        letterSpacing="1.2"
-      >
-        <text x="306" y="78">
-          STAGE
-        </text>
-        <text x="146" y="255">
-          WEST STEPS
-        </text>
-        <text x="426" y="278">
-          EAST ARCADE
-        </text>
-        <text x="218" y="311">
-          FOYER
-        </text>
-        <text x="320" y="385">
-          LANTERN SQUARE
-        </text>
-        <text x="139" y="149" fill="#924c36">
-          LIFT OUT
-        </text>
+      <path d="M126 156h44v73h-44Z" fill="url(#steps)" className="map-stairs" />
+      <path className="map-dim-line" d="M120 144h55v93h-55m57 39h-29v34m287-229v61h47V80m-32 157v34h32v-40M302 332v-12m36 12v-12" />
+      <rect className="map-lift" x="131" y="91" width="32" height="31" />
+      <path className="map-lift-cross" d="m140 100 14 13m0-13-14 13" />
+      <path className="map-alternate" d="M320 358 V289 H250 V255 M320 306 H508 V216 H453" />
+      <path className="map-route-shadow" d={path} />
+      <path key={id} pathLength="1" className="map-route" d={path} />
+      <circle cx="320" cy="358" r="7" className="map-start" />
+      <g key={id + "-seats"} className="map-destination">
+        <circle cx={door[0]} cy={door[1]} r="11" className="map-end" />
+        <text x={door[0]} y={door[1] + 4} className="map-end-label">{id === "east" ? "E" : "F"}</text>
+        {seats.map(({ id: seatId, x, y }, index) => (
+          <g key={seatId} transform={`translate(${x} ${y})`}>
+            <rect x="-10" y="-10" width="20" height="20" rx="3" className={index === 0 ? "map-space" : "map-companion"} />
+            <text y="3.5" className={index === 0 ? "map-space-label" : "map-companion-label"}>{seatId}</text>
+          </g>
+        ))}
       </g>
-      <g transform="translate(588 92)" fill="#435a47">
-        <path d="M0-15 5 5 0 1-5 5z" />
-        <text y="20" textAnchor="middle" fontSize="11">
-          N
-        </text>
+      <g className="map-label">
+        <text x="313" y="83">Stage</text>
+        <text x="147" y="137" className="map-lift-label">Lift out</text>
+        <text x="147" y="248">West steps</text>
+        <text x="454" y="290">East arcade</text>
+        <text x="225" y="310">Foyer</text>
+        <text x="320" y="381" className="map-square-label">Lantern Square</text>
+        <path d="M560 70 555 83l5-3 5 3Z" className="map-north" />
+        <text x="560" y="64">N</text>
       </g>
     </svg>
   );
 }
+
