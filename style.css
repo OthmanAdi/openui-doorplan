@@ -1,0 +1,430 @@
+:root {
+  font:
+    16px/1.45 Arial,
+    Helvetica,
+    sans-serif;
+  color: #193e30;
+  background: #fbf9ed;
+  --green: #104d39;
+  --rule: #bcc4ac;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  border-top: 7px solid var(--green);
+}
+main {
+  max-width: 1450px;
+  margin: auto;
+  padding: 0 clamp(20px, 4.4vw, 70px);
+}
+header,
+.plate-head,
+.legend,
+.ticket-cap,
+footer,
+.notice,
+.stats {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+header strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.mark {
+  background: var(--green);
+  font: 28px/33px Georgia;
+  color: #fbf9ed;
+  text-align: center;
+  width: 34px;
+  border-radius: 16px 16px 2px 2px;
+}
+header > span,
+.mast small,
+.plate-head span,
+.ticket-cap,
+.route small,
+.directions small {
+  font:
+    700 11px/1.4 "Courier New",
+    monospace;
+  letter-spacing: 1.6px;
+}
+header > span b {
+  color: #90a28c;
+  margin: 0 7px;
+}
+.mast {
+  padding: 28px 0 24px;
+}
+.mast small {
+  color: #58725a;
+}
+.mast h1 {
+  font:
+    normal clamp(52px, 6.2vw, 92px) / 0.98 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 8px 0;
+}
+.mast h1 span {
+  color: #bf714c;
+}
+.mast p {
+  margin: 0;
+  color: #526652;
+  font-size: 17px;
+}
+.notice {
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f4dfbb;
+  border-top: 1px solid #d5b68c;
+  border-bottom: 1px solid #d5b68c;
+  padding: 10px 15px;
+  color: #614327;
+  font-size: 14px;
+}
+.notice b:before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  border-radius: 50%;
+  font: 700 12px monospace;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(295px, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+.plate {
+  border: 1px solid var(--rule);
+  background: #f2f2df;
+}
+.plate-head,
+.legend {
+  justify-content: space-between;
+  padding: 13px 17px;
+}
+.plate-head {
+  border-bottom: 1px solid var(--rule);
+}
+.plate-head b {
+  font: normal 23px/1.1 Georgia;
+}
+.plate-head span {
+  color: #65755e;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.legend {
+  gap: 10px;
+  background: #fbf9ed;
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  color: #495f4a;
+  flex-wrap: wrap;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 24px;
+  border: 2px solid #117353;
+}
+.legend em {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #117353;
+  border-radius: 50%;
+}
+.ticket {
+  border: 1px solid #9fae96;
+  background: #fffef5;
+}
+.ticket-cap {
+  background: var(--green);
+  padding: 10px 20px;
+  justify-content: space-between;
+  color: #faf8db;
+}
+.ticket-cap b {
+  font-size: 18px;
+  line-height: 1;
+}
+.ticket-content {
+  padding: 20px;
+}
+.ticket h2,
+.directions h2 {
+  font: normal clamp(27px, 2.4vw, 38px) / 1.07 Georgia;
+  letter-spacing: -0.045em;
+  margin: 0 0 10px;
+}
+.ticket fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0 0 17px;
+  display: grid;
+  gap: 6px;
+}
+.ticket legend {
+  font-size: 13px;
+  color: #536950;
+  margin-bottom: 8px;
+}
+.ticket label {
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: bold;
+  font-size: 13px;
+  border: 1px solid #c6ceba;
+  cursor: pointer;
+}
+.ticket label:has(:checked) {
+  background: #e8efdf;
+  border-color: #78987a;
+}
+.ticket input {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.route {
+  border-top: 1px dashed #9cab90;
+  padding-top: 13px;
+}
+.route small {
+  color: #57735b;
+}
+.route h3 {
+  margin: 5px 0 10px;
+  font: normal clamp(27px, 2.5vw, 39px) / 1 Georgia;
+  letter-spacing: -0.045em;
+}
+.stats {
+  gap: 26px;
+}
+.stats > div {
+  display: grid;
+}
+.stats strong {
+  font: normal 33px/1 Georgia;
+}
+.stats sup {
+  font: 15px Arial;
+}
+.stats span,
+.route p {
+  font-size: 12px;
+  color: #536950;
+}
+.route p {
+  margin: 10px 0 13px;
+}
+.print {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 14px Arial;
+  cursor: pointer;
+}
+.print:hover {
+  background: #236747;
+}
+.directions {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px 20px;
+  padding: 20px 0;
+}
+.directions small {
+  color: #637b5d;
+}
+.directions h2 {
+  margin-top: 5px;
+}
+.directions ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.directions li {
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #dce1ce;
+}
+.directions li b {
+  font: 700 11px monospace;
+  color: #667e62;
+  margin-right: 12px;
+}
+.model-note {
+  grid-column: 2;
+  margin: 0;
+  color: #5a7059;
+  font-size: 12px;
+}
+footer {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: #586b55;
+}
+details {
+  max-width: 50%;
+}
+summary {
+  cursor: pointer;
+}
+code {
+  overflow-wrap: anywhere;
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b46527;
+  outline-offset: 3px;
+}
+@media (max-width: 790px) {
+  .spread {
+    grid-template-columns: minmax(0, 1.5fr) minmax(265px, 1fr);
+    gap: 12px;
+  }
+  .ticket-content {
+    padding: 14px;
+  }
+  .legend {
+    padding: 10px;
+  }
+  .legend span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  header > span {
+    font-size: 9px;
+    text-align: right;
+  }
+  .mast {
+    padding: 23px 0 18px;
+  }
+  .mast p {
+    font-size: 15px;
+  }
+  .notice {
+    gap: 4px;
+    padding: 10px 12px;
+    display: grid;
+    font-size: 12px;
+  }
+  .spread {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 15px;
+  }
+  .spread > * {
+    width: 100%;
+  }
+  .plate-head {
+    padding: 10px 12px;
+  }
+  .plate-head b {
+    font-size: 20px;
+  }
+  .directions {
+    display: block;
+  }
+  .ticket h2 {
+    font-size: 30px;
+  }
+  .model-note {
+    margin-top: 10px;
+  }
+  footer {
+    display: grid;
+  }
+  details {
+    max-width: 100%;
+  }
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    border: none;
+    background: white;
+  }
+  main {
+    padding: 0;
+  }
+  header,
+  .mast,
+  .notice,
+  footer,
+  .print,
+  .ticket fieldset,
+  .model-note,
+  .ticket h2 {
+    display: none;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .ticket-cap,
+  .print,
+  .map {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .directions {
+    display: block;
+  }
+  .route {
+    border: 0;
+  }
+  .ticket:after {
+    content: "Lantern Hall · fictional venue route card";
+    display: block;
+    padding: 12px;
+    font-size: 11px;
+  }
+}

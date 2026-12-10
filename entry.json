@@ -1,0 +1,20 @@
+{
+  "title": "Doorplan",
+  "oneLine": "A venue map that redraws your route and seat assignment when the lift breaks.",
+  "hook": "One broken lift. Two companions. Which door still works?",
+  "howToTry": [
+    "Read the 35 m route at Lantern Hall.",
+    "Choose Two companions together and trace the 95 m route.",
+    "Print the selected route card."
+  ],
+  "outputs": [
+    "Illustrated venue route",
+    "Seating assignment and walking notes",
+    "Printable route card"
+  ],
+  "filmSteps": [
+    "Show the lift outage and default route.",
+    "Select two companion seats and trace the east arcade.",
+    "Show the route card in print preview."
+  ]
+}

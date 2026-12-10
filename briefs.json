@@ -1,0 +1,12 @@
+{
+  "short": {
+    "component": "RouteCard",
+    "expected": "foyer",
+    "prompt": "A fictional theatre has three entries: foyer goes 35 metres on level ground with 1 companion seat; east goes 95 metres on level ground with 2 companion seats; west uses stairs. The lift is out. Identifiers are foyer, east, west. The guest wants the shortest level route with one companion. Select the correct identifier. Render root = RouteCard(\"identifier\", \"instruction\"). Make instruction one short sentence for the recipient, exactly two arguments in total. Output only the single OpenUI Lang statement."
+  },
+  "together": {
+    "component": "RouteCard",
+    "expected": "east",
+    "prompt": "A fictional theatre has three entries: foyer goes 35 metres on level ground with 1 companion seat; east goes 95 metres on level ground with 2 companion seats; west uses stairs. The lift is out. Identifiers are foyer, east, west. The guest requires two companion seats together on a level route. Select the correct identifier. Render root = RouteCard(\"identifier\", \"instruction\"). Make instruction one short sentence for the recipient, exactly two arguments in total. Output only the single OpenUI Lang statement."
+  }
+}
